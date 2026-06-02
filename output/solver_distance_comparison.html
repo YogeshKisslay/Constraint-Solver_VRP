@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Total Distance Comparison (VRP Solvers)</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #111a33;
+      --text: #e6e9f2;
+      --muted: #aab3cf;
+      --bar: #4f8cff;
+      --grid: rgba(255,255,255,0.08);
+      --border: rgba(255,255,255,0.10);
+    }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      background: radial-gradient(1000px 500px at 20% 0%, rgba(79,140,255,0.25), transparent 60%),
+                  radial-gradient(900px 500px at 80% 0%, rgba(120,68,255,0.18), transparent 60%),
+                  var(--bg);
+      color: var(--text);
+    }
+    .container {
+      max-width: 960px;
+      margin: 24px auto;
+      padding: 0 16px 32px;
+    }
+    .header {
+      padding: 16px 16px 8px;
+      border: 1px solid var(--border);
+      background: rgba(17, 26, 51, 0.65);
+      border-radius: 14px;
+      backdrop-filter: blur(10px);
+    }
+    h1 {
+      font-size: 20px;
+      margin: 0 0 6px;
+    }
+    .sub {
+      color: var(--muted);
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+    .panel {
+      margin-top: 14px;
+      border: 1px solid var(--border);
+      background: rgba(17, 26, 51, 0.55);
+      border-radius: 14px;
+      padding: 14px 14px 6px;
+      backdrop-filter: blur(10px);
+    }
+    .item {
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--grid);
+    }
+    .item:last-child {
+      border-bottom: none;
+    }
+    .label {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+    .name {
+      font-weight: 700;
+    }
+    .value {
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .bar-wrap {
+      width: 100%;
+      height: 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .bar {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(79,140,255,0.95), rgba(120,68,255,0.95));
+      box-shadow: 0 10px 30px rgba(79,140,255,0.25);
+    }
+    .links {
+      margin-top: 6px;
+      font-size: 12px;
+    }
+    a {
+      color: #b6ccff;
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 13px;
+    }
+    th, td {
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--grid);
+    }
+    th {
+      text-align: left;
+      color: var(--muted);
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Total Distance (km) — 4 Solver Comparison</h1>
+      <p class="sub">Bars are scaled relative to the largest total distance among the solvers. Click a link to open each solver’s HTML report.</p>
+    </div>
+
+    <div class="panel">
+      <div class="item">
+              <div class="label">
+                <span class="name">OR-Tools</span>
+                <span class="value">2,512.9 km</span>
+              </div>
+              <div class="bar-wrap">
+                <div class="bar" style="width: 45.01%"></div>
+              </div>
+              <div class="links">
+                <a href="output/solution_report.html">Open HTML report</a>
+              </div>
+            </div><div class="item">
+              <div class="label">
+                <span class="name">VROOM</span>
+                <span class="value">3,280.3 km</span>
+              </div>
+              <div class="bar-wrap">
+                <div class="bar" style="width: 58.76%"></div>
+              </div>
+              <div class="links">
+                <a href="output/solution_vroom_report.html">Open HTML report</a>
+              </div>
+            </div><div class="item">
+              <div class="label">
+                <span class="name">PyVRP</span>
+                <span class="value">1,334.4 km</span>
+              </div>
+              <div class="bar-wrap">
+                <div class="bar" style="width: 23.90%"></div>
+              </div>
+              <div class="links">
+                <a href="output/solution_pyvrp_report.html">Open HTML report</a>
+              </div>
+            </div><div class="item">
+              <div class="label">
+                <span class="name">Timefold</span>
+                <span class="value">5,582.4 km</span>
+              </div>
+              <div class="bar-wrap">
+                <div class="bar" style="width: 100.00%"></div>
+              </div>
+              <div class="links">
+                <a href="output/solution_timefold_report.html">Open HTML report</a>
+              </div>
+            </div>
+    </div>
+
+    <div class="panel">
+      <table>
+        <thead>
+          <tr>
+            <th>Solver</th>
+            <th style="text-align:right">Total distance (km)</th>
+            <th>Report</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+              <td>OR-Tools</td>
+              <td style="text-align:right">2,512.9</td>
+              <td><a href="output/solution_report.html">solution_report.html</a></td>
+            </tr><tr>
+              <td>VROOM</td>
+              <td style="text-align:right">3,280.3</td>
+              <td><a href="output/solution_vroom_report.html">solution_vroom_report.html</a></td>
+            </tr><tr>
+              <td>PyVRP</td>
+              <td style="text-align:right">1,334.4</td>
+              <td><a href="output/solution_pyvrp_report.html">solution_pyvrp_report.html</a></td>
+            </tr><tr>
+              <td>Timefold</td>
+              <td style="text-align:right">5,582.4</td>
+              <td><a href="output/solution_timefold_report.html">solution_timefold_report.html</a></td>
+            </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</body>
+</html>

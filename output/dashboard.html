@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VRP Solver Dashboard</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #4c1d95 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ── Header ── */
+  .header {
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+    padding: 20px 32px;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+  .header h1 { font-size: 1.6em; font-weight: 700; letter-spacing: -0.02em; }
+  .header p  { font-size: 0.85em; opacity: 0.7; margin-top: 2px; }
+  .header-right { text-align: right; font-size: 0.8em; opacity: 0.6; color: white; }
+
+  /* ── Summary cards ── */
+  .summary-bar {
+    display: flex;
+    gap: 12px;
+    padding: 16px 24px;
+    overflow-x: auto;
+    flex-shrink: 0;
+  }
+  .summary-card {
+    flex: 1;
+    min-width: 160px;
+    border-radius: 10px;
+    padding: 14px 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+  .sc-icon  { font-size: 1.4em; font-weight: 700; margin-bottom: 4px; }
+  .sc-name  { font-size: 1em; font-weight: 700; color: #111; margin-bottom: 2px; }
+  .sc-status{ font-size: 0.78em; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+  .sc-time  { font-size: 1.1em; font-weight: 600; color: #374151; margin: 4px 0 2px; }
+  .sc-note  { font-size: 0.72em; color: #6b7280; line-height: 1.35; }
+
+  /* ── Tabs ── */
+  .tabs-wrapper {
+    background: rgba(255,255,255,0.06);
+    padding: 0 24px;
+    flex-shrink: 0;
+    overflow-x: auto;
+    white-space: nowrap;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .tab-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    background: transparent;
+    border: none;
+    border-bottom: 3px solid transparent;
+    color: rgba(255,255,255,0.55);
+    cursor: pointer;
+    font-size: 0.9em;
+    font-weight: 600;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .tab-btn:hover  { color: rgba(255,255,255,0.85); background: rgba(255,255,255,0.05); }
+  .tab-btn.active {
+    color: white;
+    border-bottom-color: var(--accent);
+    background: rgba(255,255,255,0.08);
+  }
+  .tab-name   { font-size: 1em; }
+  .tab-status { font-size: 0.78em; }
+
+  /* ── Panel / iframe ── */
+  .panels {
+    flex: 1;
+    position: relative;
+    padding: 16px 24px;
+    min-height: 0;
+  }
+  .tab-panel {
+    height: calc(100vh - 260px);
+    min-height: 400px;
+    flex-direction: column;
+  }
+  .solver-frame {
+    width: 100%;
+    height: 100%;
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.3);
+    background: white;
+  }
+
+  /* ── Error panel ── */
+  .error-panel {
+    width: 100%;
+    height: 100%;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.07);
+    border: 2px dashed rgba(255,255,255,0.2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255,255,255,0.7);
+    gap: 10px;
+    text-align: center;
+    padding: 40px;
+  }
+  .error-panel .ep-icon  { font-size: 3em; }
+  .error-panel .ep-title { font-size: 1.2em; font-weight: 700; color: white; }
+  .error-panel .ep-msg   { font-size: 0.9em; opacity: 0.75; max-width: 420px; line-height: 1.5; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div>
+    <h1>VRP Solver Dashboard</h1>
+    <p>Bengaluru Last-Mile Logistics — 1,000 orders · 50 vehicles</p>
+  </div>
+  <div class="header-right">Run at<br>2026-05-23 14:58:37</div>
+</div>
+
+<div class="summary-bar">
+  
+        <div class="summary-card" style="border-top:4px solid #4f46e5;background:#fff;">
+            <div class="sc-icon" style="color:#4f46e5">✓</div>
+            <div class="sc-name">OR-Tools</div>
+            <div class="sc-status" style="color:#16a34a">Completed</div>
+            <div class="sc-time">13.5s</div>
+            <div class="sc-note">Google OR-Tools — capacity, time windows, working hours, driver breaks</div>
+        </div>
+        <div class="summary-card" style="border-top:4px solid #0891b2;background:#fff;">
+            <div class="sc-icon" style="color:#0891b2">✓</div>
+            <div class="sc-name">VROOM</div>
+            <div class="sc-status" style="color:#16a34a">Completed</div>
+            <div class="sc-time">44.1s</div>
+            <div class="sc-note">VROOM API (port 3000) — batched solving, driver breaks</div>
+        </div>
+        <div class="summary-card" style="border-top:4px solid #059669;background:#fff;">
+            <div class="sc-icon" style="color:#059669">✓</div>
+            <div class="sc-name">PyVRP</div>
+            <div class="sc-status" style="color:#16a34a">Completed</div>
+            <div class="sc-time">72.9s</div>
+            <div class="sc-note">PyVRP in-process — capacity, time windows, working hours</div>
+        </div>
+        <div class="summary-card" style="border-top:4px solid #d97706;background:#fff;">
+            <div class="sc-icon" style="color:#d97706">✓</div>
+            <div class="sc-name">Timefold</div>
+            <div class="sc-status" style="color:#16a34a">Completed</div>
+            <div class="sc-time">168.4s</div>
+            <div class="sc-note">Timefold in-process — requires Java + Python 3.10+</div>
+        </div>
+</div>
+
+<div class="tabs-wrapper">
+  <button class="tab-btn active" data-target="ortools" style="--accent:#4f46e5;--light:#eef2ff" onclick="switchTab('ortools')"><span class="tab-name">OR-Tools</span><span class="tab-status"><span style="background:#dcfce7;color:#16a34a;padding:3px 10px;border-radius:20px;font-size:0.82em;font-weight:700;letter-spacing:0.03em;">✓ Completed</span></span></button><button class="tab-btn " data-target="vroom" style="--accent:#0891b2;--light:#ecfeff" onclick="switchTab('vroom')"><span class="tab-name">VROOM</span><span class="tab-status"><span style="background:#dcfce7;color:#16a34a;padding:3px 10px;border-radius:20px;font-size:0.82em;font-weight:700;letter-spacing:0.03em;">✓ Completed</span></span></button><button class="tab-btn " data-target="pyvrp" style="--accent:#059669;--light:#ecfdf5" onclick="switchTab('pyvrp')"><span class="tab-name">PyVRP</span><span class="tab-status"><span style="background:#dcfce7;color:#16a34a;padding:3px 10px;border-radius:20px;font-size:0.82em;font-weight:700;letter-spacing:0.03em;">✓ Completed</span></span></button><button class="tab-btn " data-target="timefold" style="--accent:#d97706;--light:#fffbeb" onclick="switchTab('timefold')"><span class="tab-name">Timefold</span><span class="tab-status"><span style="background:#dcfce7;color:#16a34a;padding:3px 10px;border-radius:20px;font-size:0.82em;font-weight:700;letter-spacing:0.03em;">✓ Completed</span></span></button>
+</div>
+
+<div class="panels">
+  <div id="panel-ortools" class="tab-panel" style="display:flex"><iframe src="solution_report.html" class="solver-frame" title="OR-Tools Report" loading="lazy"></iframe></div><div id="panel-vroom" class="tab-panel" style="display:none"><iframe src="solution_vroom_report.html" class="solver-frame" title="VROOM Report" loading="lazy"></iframe></div><div id="panel-pyvrp" class="tab-panel" style="display:none"><iframe src="solution_pyvrp_report.html" class="solver-frame" title="PyVRP Report" loading="lazy"></iframe></div><div id="panel-timefold" class="tab-panel" style="display:none"><iframe src="solution_timefold_report.html" class="solver-frame" title="Timefold Report" loading="lazy"></iframe></div>
+</div>
+
+<script>
+  function switchTab(key) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.style.display = 'none');
+    document.querySelector('[data-target="' + key + '"]').classList.add('active');
+    document.getElementById('panel-' + key).style.display = 'flex';
+  }
+</script>
+</body>
+</html>

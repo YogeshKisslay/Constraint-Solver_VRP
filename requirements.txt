@@ -1,0 +1,12 @@
+ortools>=9.8.0
+
+# Optional: PyVRP solver (main_pyvrp.py)
+pyvrp>=0.13.0
+
+# Optional: Timefold solver (main_timefold.py). Requires Python >=3.10.
+timefold>=1.11
+
+# Optional dependencies for enhanced output formats
+# Install with: pip install -r requirements.txt
+tabulate>=0.9.0  # For beautiful console tables
+matplotlib>=3.5.0  # For route visualization maps
